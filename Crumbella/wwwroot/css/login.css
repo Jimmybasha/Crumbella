@@ -1,0 +1,27 @@
+﻿.login-container {
+    background-color: #fffaf3;
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 25px rgba(214, 191, 166, 0.3);
+}
+
+.input-cookie {
+    border: 2px solid #ecd6b3;
+    border-radius: 10px;
+    padding: 10px 15px;
+    background-color: #fffdf7;
+}
+
+.text-cookie {
+    color: #4a3b2c;
+}
+
+.link-cookie {
+    color: #d6bfa6;
+    text-decoration: none;
+}
+
+    .link-cookie:hover {
+        text-decoration: underline;
+        color: #b89b7b;
+    }

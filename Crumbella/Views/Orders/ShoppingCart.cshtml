@@ -1,0 +1,157 @@
+﻿@model Crumbella.Data.ViewModels.ShoppingCartViewModel
+
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/cart-index.css" />
+    <link rel="stylesheet" href="~/css/cookie-main.css" />
+</head>
+
+<div class="cart-container">
+    <h2 class="cart-header">🛒 Your Shopping Cart</h2>
+
+    @if (Model.ShoppingCart?.shoppingCartItems == null || !Model.ShoppingCart.shoppingCartItems.Any())
+    {
+        <div class="empty-cart">
+            <img src="/images/crying-cookie.png" alt="Sad Cookie" />
+            <p>Your cart is empty... maybe it's time for a treat! 🍪</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.ShoppingCart.shoppingCartItems)
+        {
+            <div class="cart-item" data-id="@item.Cookie.Id">
+                <img src="@item.Cookie.ImageURL" alt="@item.Cookie.Name" />
+                <div class="cart-item-info">
+                    <h5>@item.Cookie.Name</h5>
+                    <p>
+                        Quantity:
+                        <span class="quantity-controls">
+                            <button type="button" class="btn btn-sm btn-outline-danger decrease-btn" data-id="@item.Cookie.Id">−</button>
+                            <span class="quantity-value mx-2">@item.Amount</span>
+                            <button type="button" class="btn btn-sm btn-outline-success increase-btn" data-id="@item.Cookie.Id">+</button>
+                        </span>
+                        🍪
+                    </p>
+                    <p>Price: @item.Cookie.Price.ToString("0.00") EGP</p>
+                    <!-- ❌ Remove Item Button -->
+                    <button type="button" class="btn btn-cancel btn-sm mt-2 remove-btn" data-id="@item.Cookie.Id" title="Remove item completely">
+                        ❌ Remove
+                    </button>
+                </div>
+            </div>
+        }
+
+        <div class="cart-total mt-4">
+            <strong>Total:</strong> <span id="cart-total">@Model.ShoppingCartTotal.ToString("0.00")</span> EGP
+        </div>
+        <div class="cart-actions mt-4 d-flex justify-content-between">
+            <a asp-controller="Orders" asp-action="Checkout" class="btn btn-buy btn-lg">
+                Proceed to Checkout
+            </a>
+            <a asp-controller="Cookies" asp-action="Index" class="btn btn-cancel btn-lg">
+                Cancel and Continue Browsing 🍪
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            function updateCartView(response, cookieId) {
+                const item = $(`.cart-item[data-id="${cookieId}"]`);
+                item.find('.quantity-value').text(response.itemAmount);
+
+                if (response.itemAmount === 0) {
+                    item.remove();
+                }
+
+                $('#cart-total').text(response.total.toFixed(2));
+
+                if (response.cartCount === 0) {
+                    $('.cart-container').html(`
+                        <div class="empty-cart">
+                            <img src="/images/crying-cookie.png" alt="Sad Cookie" />
+                            <p>Your cart is empty... maybe it's time for a treat! 🍪</p>
+                        </div>
+                    `);
+                }
+
+                const badge = document.querySelector('#cart-badge');
+                if (badge) {
+                    badge.textContent = response.cartCount;
+                    badge.style.display = response.cartCount > 0 ? 'inline-block' : 'none';
+                }
+            }
+
+            // ✅ Increase
+                           $('.increase-btn').click(function () {
+            const cookieId = $(this).data('id');
+            $.ajax({
+                url: '/Orders/IncreaseShoppingCart/' + cookieId,
+                type: 'POST',
+                success: function (response) {
+                    updateCartView(response, cookieId);
+
+                    if (response.maxReached) {
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            icon: 'warning',
+                            title: 'Oops! 🍪',
+                            text: 'You reached the maximum available quantity.',
+                            showConfirmButton: false,
+                            timer: 2000,
+                            background: '#fff3cd',
+                            color: '#856404'
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Something went wrong!'
+                    });
+                }
+            });
+        });
+
+            // ✅ Decrease
+            $('.decrease-btn').click(function () {
+                const cookieId = $(this).data('id');
+                $.ajax({
+                    url: '/Orders/RemoveItemFromShoppingCart/' + cookieId,
+                    type: 'POST',
+                    success: function (response) {
+                        updateCartView(response, cookieId);
+                    },
+                    error: function () {
+                        alert("Error removing cookie from cart.");
+                    }
+                });
+            });
+
+            // ✅ Remove All
+            $('.remove-btn').click(function () {
+                const cookieId = $(this).data('id');
+                $.ajax({
+                    url: '/Orders/RemoveAllFromShoppingCart/' + cookieId,
+                    type: 'POST',
+                    success: function (response) {
+                        updateCartView(response, cookieId); // now this is defined
+                    },
+                    error: function () {
+                        alert("Error removing all of this item from cart.");
+                    }
+                });
+            });
+
+        });
+    </script>
+}

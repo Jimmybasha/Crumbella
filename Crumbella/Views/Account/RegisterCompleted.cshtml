@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "Registration Complete";
+}
+
+<head>
+    <style>
+        .register-success-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            background-color: #fffaf3;
+        }
+
+        .register-success-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(214, 191, 166, 0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+
+            .register-success-card h2 {
+                color: #4a3b2c;
+                font-family: 'Fredoka One', cursive;
+            }
+
+            .register-success-card p {
+                font-size: 1.1rem;
+                color: #6e5841;
+            }
+
+        .cookie-image {
+            width: 100px;
+            margin-bottom: 20px;
+            animation: bounce 1.5s infinite;
+        }
+
+        keyframes bounce {
+            0%, 100%
+
+        {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+
+        }
+
+        .countdown {
+            font-size: 1.2rem;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #a36c3b;
+        }
+    </style>
+</head>
+
+<div class="register-success-container">
+    <div class="register-success-card">
+        <img src="/images/happy-cookie.png" alt="Happy Cookie" class="cookie-image" />
+        <h2>Welcome to Crumbella! 🍪</h2>
+        <p>Your account was created successfully.</p>
+        <p class="countdown">Redirecting to login in <span id="counter">3</span> seconds...</p>
+    </div>
+</div>
+
+<script>
+    let counter = 3;
+    const interval = setInterval(() => {
+        counter--;
+        document.getElementById('counter').innerText = counter;
+        if (counter === 0) {
+            clearInterval(interval);
+            window.location.href = '/Account/Login';
+        }
+    }, 1000);
+</script>

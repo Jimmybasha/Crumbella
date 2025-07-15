@@ -1,0 +1,135 @@
+﻿@model Crumbella.Data.ViewModels.SignUpViewModel
+
+@{
+    ViewData["Title"] = "Sign Up";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/login.css" />
+    <style>
+        body {
+            background-color: #fffaf3;
+        }
+
+        .full-height-center {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-cookie {
+            border: 2px solid #d6bfa6;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .text-cookie {
+            color: #4a3b2c;
+        }
+
+        .link-cookie {
+            color: #a36c3b;
+            text-decoration: none;
+        }
+
+            .link-cookie:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+
+<div class="full-height-center">
+    <div class="login-container p-5 rounded shadow" style="max-width: 600px; width: 100%; background-color: white;">
+        <h2 class="text-center mb-4">✨ Create Your Crumbella Account</h2>
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                <b>Sorry!</b> - @TempData["Error"]
+            </div>
+        }
+        @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+        {
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <form asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+            @if (TempData["Error"] != null)
+            {
+                <div class="col-md-12 alert alert-danger">
+                    <span><b>Sorry!</b> - @TempData["Error"]</span>
+                </div>
+            }
+            
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label fw-bold text-cookie"></label>
+                <input asp-for="FullName" class="form-control input-cookie" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label asp-for="EmailAddress" class="form-label fw-bold text-cookie"></label>
+                <input asp-for="EmailAddress" class="form-control input-cookie" />
+                <span asp-validation-for="EmailAddress" class="text-danger small"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-bold text-cookie"></label>
+                <input asp-for="Password" class="form-control input-cookie" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label fw-bold text-cookie"></label>
+                <input asp-for="ConfirmPassword" class="form-control input-cookie" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label fw-bold text-cookie"></label>
+                <input asp-for="PhoneNumber" class="form-control input-cookie" />
+                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-4">
+                <label asp-for="Address" class="form-label fw-bold text-cookie"></label>
+                <textarea asp-for="Address" rows="3" class="form-control input-cookie"></textarea>
+                <span asp-validation-for="Address" class="text-danger small"></span>
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-cancel px-5 py-3">
+                    🍪 Sign Up
+                </button>
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center mt-3">
+                <span>Already have an account?</span>
+                <a asp-controller="Account" asp-action="Login" class="link-cookie fw-bold">Login here</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

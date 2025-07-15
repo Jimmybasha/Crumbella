@@ -1,0 +1,37 @@
+﻿@* Views / Shared / AlertIndex.cshtml  *@
+
+    @if (TempData["Deleted"] != null) {
+    <script>
+        Swal.fire({
+            title: 'Cookie Deleted 🍪💔',
+        text: 'We\'re sad to see it go...',
+        icon: 'warning',
+        confirmButtonText: 'Okay',
+        confirmButtonColor: '#DC143C'
+        });
+    </script>
+}
+
+@if (TempData["Created"] != null) {
+    <script>
+        Swal.fire({
+            title: 'Cookie Created! 🎉',
+        text: 'Your delicious creation is now live!',
+        icon: 'success',
+        confirmButtonText: 'Yum!',
+        confirmButtonColor: '#DC143C'
+        });
+    </script>
+}
+
+@if (TempData["Edited"] != null) {
+    <script>
+        Swal.fire({
+            title: 'Cookie Updated! 🔄',
+        text: 'The cookie has been updated successfully.',
+        icon: 'info',
+        confirmButtonText: 'Nice!',
+        confirmButtonColor: '#DC143C'
+        });
+    </script>
+}

@@ -1,0 +1,105 @@
+﻿@model IEnumerable<Crumbella.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Users List";
+}
+
+<head>
+    <style>
+        .users-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fffaf3;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(214, 191, 166, 0.3);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .users-title {
+            font-family: 'Fredoka One', cursive;
+            color: #4a3b2c;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .table thead {
+            background-color: #f4e1c1;
+            color: #4a3b2c;
+            font-weight: bold;
+        }
+
+        .table td,
+        .table th {
+            border-bottom: 1px solid #e6d4ba;
+            padding: 15px;
+        }
+
+        .table tbody tr:hover {
+            background-color: #fdf5e6;
+        }
+
+        /* Responsive tweaks */
+        media (max-width: 767px) {
+            .table thead
+
+        {
+            display: none;
+        }
+
+        .table tbody tr {
+            display: block;
+            margin-bottom: 25px;
+            border: 2px solid #e6d4ba;
+            border-radius: 10px;
+            padding: 10px;
+            background-color: #fffef9;
+            box-shadow: 0 5px 10px rgba(214, 191, 166, 0.2);
+        }
+
+        .table tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dotted #ccc;
+        }
+
+            .table tbody td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #4a3b2c;
+                min-width: 130px;
+            }
+
+        }
+    </style>
+</head>
+
+<div class="users-container">
+    <h2 class="users-title">🍪 Crumbella Users</h2>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td data-label="Full Name">@user.FullName</td>
+                        <td data-label="Email">@user.Email</td>
+                        <td data-label="Phone Number">@user.PhoneNumber</td>
+                        <td data-label="Address">@user.Address</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

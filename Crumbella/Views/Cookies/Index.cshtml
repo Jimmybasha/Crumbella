@@ -1,0 +1,194 @@
+﻿@model List<Cookie>
+@{
+    ViewData["Title"] = "Crumbella - Cookies";
+}
+
+<head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="~/css/cookie-main.css" />
+</head>
+
+
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Crumbs Worth Craving</h1>
+            <p class="lead">Baked to perfection. Delivered with passion.</p>
+        </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container-fluid px-5">
+            <h2>Why Choose Crumbella?</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-4 mb-4">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✨</div>
+                        <h5>Premium Ingredients</h5>
+                        <p>We only use real butter, rich chocolate, and the finest flour.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🚚</div>
+                        <h5>Fast & Fresh Delivery</h5>
+                        <p>Delivered warm, wrapped with care, and always on time.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">❤️</div>
+                        <h5>Handcrafted Love</h5>
+                        <p>Every cookie is handmade in small batches with heart.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products-section-navigation" class="products-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Signature Cookies</h2>
+
+            <!-- Create Button -->
+            @if(User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+            {
+              <div class="text-center mb-4">
+                <a asp-controller="Cookies" asp-action="CreateCookie" class="btn btn-buy">
+                    <i class="bi bi-plus-circle me-2"></i>  Create New Cookie
+                </a>
+            </div>  
+            }
+            <div class="row">
+                @foreach (var cookie in Model)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="cookie-card p-3 position-relative text-center">
+                            <a asp-controller="Cookies" asp-action="CookieDetails" asp-route-id="@cookie.Id" class="text-decoration-none text-dark">
+                                <img src="@cookie.ImageURL" class="img-fluid rounded mb-3" alt="@cookie.Name" style="max-height: 200px;" />
+                                <h4>@cookie.Name</h4>
+                                <p>@cookie.Description</p>
+                                <p class="price"><strong>@cookie.Price EGP</strong></p>
+                            </a>
+
+                            <!-- 🧁 Quantity Info -->
+                            @if (cookie.Quantity == 0)
+                            {
+                                <p class="badge text-danger p-2 mt-2 rounded-pill ">Sold Out </p>
+                            }
+                            else if (cookie.Quantity < 10)
+                            {
+                                <p class="badge text-warning p-2 mt-2 rounded-pill">Few Pieces Left</p>
+                            }
+                            else
+                            {
+                                <p class="badge text-success p-2 mt-2 rounded-pill ">In Stock</p>
+                            }
+
+                            <!-- 🍪 Add to Cart Button -->
+                            <div class="mt-3">
+                                @if (cookie.Quantity == 0)
+                                {
+                                    <button class="btn btn-secondary" disabled>Out of Stock</button>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="btn btn-buy add-to-cart-btn"
+                                            data-id="@cookie.Id"
+                                            data-name="@cookie.Name"
+                                            data-price="@cookie.Price"
+                                            data-image="@cookie.ImageURL">
+                                        Add To Cart
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+</body>
+<partial name="alert-index" />
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function () {
+            $('.add-to-cart-btn').click(function () {
+                const cookieId = $(this).data('id');
+                const cookieName = $(this).data('name');
+                const cookiePrice = $(this).data('price');
+                const cookieImage = $(this).data('image');
+
+                $.ajax({
+                    url: '/Orders/AddToShoppingCart/' + cookieId,
+                    type: 'POST',
+                    success: function (response) {
+                        // ✅ 1. Show success popup
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            icon: 'success',
+                            title: 'Added to Cart',
+                            html: `
+                                <div style="display: flex; align-items: center;">
+                                    <img src="${cookieImage}" alt="${cookieName}" style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover; margin-right: 10px;" />
+                                    <div style="text-align: left;">
+                                        <strong>${cookieName}</strong><br/>
+                                        <small>${cookiePrice} EGP</small>
+                                    </div>
+                                </div>
+                            `,
+                            showConfirmButton: false,
+                            timer: 1000,
+                            background: '#fff',
+                            color: '#333',
+                            customClass: {
+                                popup: 'border border-success'
+                            },
+                        });
+
+                        // ✅ 2. Dynamically update the cart badge
+                        const badge = document.querySelector('#cart-badge');
+                        if (badge) {
+                            badge.textContent = response.quantity;
+                            badge.style.display = response.quantity > 0 ? 'inline-block' : 'none';
+                        } else {
+                            const cartIcon = document.querySelector('.cart-icon-wrapper');
+                            if (cartIcon) {
+                                const newBadge = document.createElement('span');
+                                newBadge.id = 'cart-badge';
+                                newBadge.className = 'cart-badge';
+                                newBadge.textContent = response.quantity;
+                                cartIcon.appendChild(newBadge);
+                            }
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Failed to add item. Please try again!'
+
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}
+

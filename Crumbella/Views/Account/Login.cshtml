@@ -1,0 +1,74 @@
+﻿@model Crumbella.Data.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/login.css" />
+    <style>
+        body {
+        background-color: #fffaf3;
+        }
+
+        .full-height-center {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        }
+    </style>
+</head>
+
+<div class="full-height-center">
+
+    
+    <div class="login-container p-5 rounded shadow" style="max-width: 500px; width: 100%; background-color: white;">
+        
+     
+
+        <h2 class="text-center mb-4">🍪 Welcome Back to Crumbella!</h2>
+        @if (TempData["Error"] != null)
+        {
+            <div class="col-md-12 alert alert-danger">
+                <span><b>Sorry!</b> - @TempData["Error"]</span>
+            </div>
+        }
+        <form asp-action="Login" method="post" class="login-form">
+            @Html.AntiForgeryToken()
+
+            <!-- Email -->
+            <div class="mb-4">
+                <label asp-for="EmailAddress" class="form-label fw-bold text-cookie"></label>
+                <input asp-for="EmailAddress" class="form-control input-cookie" />
+                <span asp-validation-for="EmailAddress" class="text-danger small"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label fw-bold text-cookie"></label>
+                <input asp-for="Password" class="form-control input-cookie" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-cancel px-5 py-3">
+                    🔐 Login
+                </button>
+            </div>
+
+            <!-- Register Link -->
+            <div class="text-center mt-3">
+                <span>Don't have an account?</span>
+                <a asp-controller="Account" asp-action="Register" class="link-cookie fw-bold">Register here</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

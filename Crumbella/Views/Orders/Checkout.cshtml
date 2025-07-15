@@ -1,0 +1,53 @@
+﻿@model CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<head>
+    <link href="~/css/Checkout.css" rel="stylesheet" />
+</head>
+
+<div class="checkout-container py-5">
+    <h2 class="checkout-title text-center mb-4">🧾 Checkout</h2>
+
+    <form asp-action="Checkout" method="post" class="checkout-form mx-auto" style="max-width: 600px;">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-4">
+            <label for="UserName" class="form-label fw-bold text-cookie">Full Name</label>
+            <input asp-for="UserName" class="form-control input-cookie" />
+            <span asp-validation-for="UserName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label for="UserEmailAddress" class="form-label fw-bold text-cookie">Email Address</label>
+            <input asp-for="UserEmailAddress" class="form-control input-cookie" />
+            <span asp-validation-for="UserEmailAddress" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label for="UserPhone" class="form-label fw-bold text-cookie">Phone Number</label>
+            <input asp-for="UserPhone" class="form-control input-cookie" />
+            <span asp-validation-for="UserPhone" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label for="Address" class="form-label fw-bold text-cookie">Address</label>
+            <textarea asp-for="Address" class="form-control input-cookie" rows="3"></textarea>
+            <span asp-validation-for="Address" class="text-danger small"></span>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-cancel px-5 py-3">
+                🍪 Place Order
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

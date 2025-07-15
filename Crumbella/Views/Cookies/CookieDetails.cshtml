@@ -1,0 +1,64 @@
+﻿@model Cookie
+
+@{
+    ViewData["Title"] = "Cookie Details";
+}
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/cookie-main.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="cookie-card p-4">
+                <!-- Image -->
+                <div class="text-center mb-4">
+                    <img src="@Model.ImageURL" alt="@Model.Name" class="img-fluid rounded shadow" style="max-height: 300px;" />
+                </div>
+
+                <!-- Name -->
+                <h2 class="text-center text-danger fw-bold mb-3">@Model.Name</h2>
+
+                <!-- Description -->
+                <p class="text-muted text-center mb-4">@Model.Description</p>
+
+                @{
+                    bool isAdmin = User.Identity.IsAuthenticated && User.IsInRole("Admin");
+                }
+
+                <div class="row @(isAdmin ? "" : "justify-content-center text-center") mb-4">
+
+                    <!-- Price -->
+                    <div class="@(isAdmin ? "col-md-6 text-center" : "col-md-6")">
+                        <h5 class="text-danger fw-bold">Price</h5>
+                        <p class="price">@Model.Price.ToString("0.00") EGP</p>
+                    </div>
+
+                    <!-- Quantity (only for Admin) -->
+                    @if (isAdmin)
+                    {
+                        <div class="col-md-6 text-center">
+                            <h5 class="text-danger fw-bold">Available Quantity</h5>
+                            <p class="text-dark fw-semibold">@Model.Quantity</p>
+                        </div>
+                    }
+
+                </div>
+
+                <!-- Actions -->
+                <div class="text-center">
+                    <a asp-action="Index" class="btn btn-buy mx-2"><i class="bi bi-arrow-left-circle"></i> Back to List</a>
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin")){
+                    <a asp-action="EditCookie" asp-route-id="@Model.Id" class="btn btn-buy mx-2"><i class="bi bi-pencil-square"></i> Edit</a>
+                    <a asp-action="DeleteCookie" asp-route-id="@Model.Id" class="btn btn-buy mx-2"><i class="bi bi-trash3-fill"></i> Delete</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

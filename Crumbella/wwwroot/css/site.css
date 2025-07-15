@@ -1,22 +1,255 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+body, h1, h2, h3, h4, h5, h6, p, a, span, label, input, button, textarea {
+    font-family: 'Fredoka One', cursive !important;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    font-family: 'Fredoka One', cursive;
+    padding: 0;
 }
+
+.btn-cancel {
+    border: none;
+    background: linear-gradient(45deg, #d6bfa6, #f4e1c1) !important;
+    color: #4a3b2c !important;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(214, 191, 166, 0.4);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+    /* Shimmer effect */
+    .btn-cancel::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .btn-cancel:hover::before {
+        left: 100%;
+    }
+
+    /* Hover effect */
+    .btn-cancel:hover {
+        background: linear-gradient(45deg, #c9ad90, #ecd6b3);
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(214, 191, 166, 0.5);
+        color: #3d2f20;
+    }
+
+.cookie-cart-icon {
+    width: 80px;
+    height: 80px;
+    transition: transform 0.2s ease;
+}
+
+    .cookie-cart-icon:hover {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+.cart-icon-wrapper {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #dc143c;
+    color: #fff;
+    border-radius: 50%;
+    padding: 4px 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Bootstrap focus outlines */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* Navbar Styles */
+.navbar {
+    background: linear-gradient(135deg, #DC143C 0%, #ff4d6d 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(220, 20, 60, 0.3);
+    min-height: 60px;
+}
+
+.navbar-brand {
+    white-space: nowrap;
+    max-width: 60%;
+}
+
+/* Logo Image */
+.logo-img {
+    height: 80px;
+    width: auto;
+    transition: transform 0.5s ease-in-out;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+    .logo-img:hover {
+        transform: rotate(360deg) scale(1.1);
+    }
+
+/* Brand Text */
+.crumbella-text {
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    transition: color 0.4s ease;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}
+
+    .crumbella-text:hover {
+        color: #ffc6e8;
+    }
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #DC143C 0%, #ff4d6d 100%);
+    font-family: 'Fredoka One', cursive;
+    color: white;
+    padding: 50px 0;
+    text-align: center;
+    border-top: 3px solid #ffc6e8;
+    position: relative;
+    overflow: hidden;
+}
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 50% 50%, rgba(255, 198, 232, 0.1) 0%, transparent 70%);
+        z-index: 0;
+    }
+
+    footer p {
+        font-weight: 500;
+        font-size: 1.2rem;
+        margin: 0;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+    }
+
+/* Mobile optimizations */
+@media (max-width: 576px) {
+    .btn-cancel {
+        font-size: 0.85rem;
+        padding: 10px 20px;
+    }
+
+    .navbar-brand {
+        max-width: 50%;
+    }
+
+    .logo-img {
+        height: 35px;
+    }
+
+
+
+    .crumbella-text {
+        font-size: 1rem;
+    }
+
+    .dropdown-toggle::after {
+        margin-left: 0.3rem;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 400px) {
+    .navbar-brand {
+        gap: 0.5rem !important;
+    }
+
+    .logo-img {
+        height: 30px;
+    }
+
+    .crumbella-text {
+        font-size: 0.9rem;
+    }
+}
+/* Style the dropdown menu */
+.dropdown-menu {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 25px rgba(214, 191, 166, 0.3);
+    background: linear-gradient(135deg, #f4e1c1, #d6bfa6);
+    padding: 10px 0;
+    min-width: 180px;
+}
+
+    /* Dropdown items */
+    .dropdown-menu .dropdown-item {
+        color: #4a3b2c;
+        font-weight: 500;
+        padding: 10px 20px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        /* Hover effect on dropdown items */
+        .dropdown-menu .dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: #3d2f20;
+        }
+

@@ -76,7 +76,9 @@ namespace Crumbella.Data.Seeding
                         FullName = "Admin User",
                         UserName = "admin-user",
                         Email = adminUserEmail,
-                        EmailConfirmed = true
+                        EmailConfirmed = true,
+                        Address = "Admin Headquarters" // Add this line
+
                     };
                     await userManager.CreateAsync(newAdminUser, "Jimmybasha2003$");
                     await userManager.AddToRoleAsync(newAdminUser, UserRoles.Admin);
@@ -93,7 +95,9 @@ namespace Crumbella.Data.Seeding
                         FullName = "Application User",
                         UserName = "app-user",
                         Email = appUserEmail,
-                        EmailConfirmed = true
+                        EmailConfirmed = true,
+                        Address = "Customer City" // Add this line
+
                     };
                     await userManager.CreateAsync(newAppUser, "Crumbs@1234");
                     await userManager.AddToRoleAsync(newAppUser, UserRoles.User);

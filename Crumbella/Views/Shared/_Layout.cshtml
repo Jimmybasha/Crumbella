@@ -10,41 +10,40 @@
     <!-- Styles -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet" />
-
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Crumbella.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 </head>
 
 <body class="d-flex flex-column min-vh-100">
 
     <!-- Navbar -->
     <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow sticky-top">
-            <div class="container-fluid">
-                <!-- Logo and Brand - Always stay together -->
-                <a class="navbar-brand d-flex align-items-center gap-3 flex-shrink-0" asp-controller="Cookies" asp-action="Index">
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom box-shadow sticky-top">
+            <div class="container-fluid d-flex justify-content-between align-items-center flex-nowrap">
+
+                <!-- Logo and Brand -->
+                <a class="navbar-brand d-flex align-items-center gap-2 flex-shrink-1" asp-controller="Cookies" asp-action="Index">
                     <img src="/images/crumbella-logo.jpg" alt="Crumbella Logo" class="logo-img" />
                     <span class="crumbella-text">Crumbella</span>
                 </a>
 
-                <!-- Right side elements - Shopping cart and profile -->
-                <div class="d-flex align-items-center ms-auto gap-2">
+                <!-- Right Side: Cart & Profile -->
+                <div class="d-flex align-items-center gap-2 flex-shrink-1">
                     <!-- Shopping Cart Summary -->
                     <div class="navbar-nav">
                         @await Component.InvokeAsync("ShoppingCartSummary")
                     </div>
 
-                    <!-- User Profile Section -->
+                    <!-- Profile Dropdown -->
                     <div class="dropdown">
                         <button class="btn btn-cancel dropdown-toggle d-flex align-items-center flex-nowrap"
-                        type="button"
-                        id="profile-btn"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false">
+                                type="button"
+                                id="profile-btn"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
                             <i class="bi bi-person-badge me-2 fs-5"></i>
                             @if (User.Identity.IsAuthenticated)
                             {
@@ -73,7 +72,7 @@
                                 {
                                     <li>
                                         <a class="dropdown-item d-flex align-items-center" asp-controller="Account" asp-action="Users">
-                                            <i class="bi bi-people me-2"></i>Users
+                                            <i class="bi bi-people me-2"></i> Users
                                         </a>
                                     </li>
                                 }
@@ -94,21 +93,19 @@
                         </ul>
                     </div>
                 </div>
+
             </div>
         </nav>
     </header>
 
-    <!-- Additional CSS for better mobile responsiveness -->
-   
-
-    <!-- Main Content Area (flex-grow) -->
+    <!-- Main Content -->
     <main role="main" class="flex-fill">
         <div class="container py-4">
             @RenderBody()
         </div>
     </main>
 
-    <!-- Sticky Footer -->
+    <!-- Footer -->
     <footer class="mt-auto text-center py-4 stylish-footer">
         <div class="container">
             <p>&copy; @DateTime.Now.Year Crumbella. All Rights Reserved.</p>

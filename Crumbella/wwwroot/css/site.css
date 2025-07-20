@@ -2,6 +2,7 @@ html {
     font-size: 14px;
     position: relative;
     min-height: 100%;
+    overflow-x: hidden;
 }
 
 @media (min-width: 768px) {
@@ -187,30 +188,7 @@ footer {
     }
 
 /* Mobile optimizations */
-@media (max-width: 576px) {
-    .btn-cancel {
-        font-size: 0.85rem;
-        padding: 10px 20px;
-    }
 
-    .navbar-brand {
-        max-width: 50%;
-    }
-
-    .logo-img {
-        height: 35px;
-    }
-
-
-
-    .crumbella-text {
-        font-size: 1rem;
-    }
-
-    .dropdown-toggle::after {
-        margin-left: 0.3rem;
-    }
-}
 
 /* Extra small screens */
 @media (max-width: 400px) {
@@ -226,6 +204,32 @@ footer {
         font-size: 0.9rem;
     }
 }
+
+@media (max-width: 576px) {
+    .logo-img {
+        height: 30px !important;
+    }
+
+    .crumbella-text {
+        font-size: 1rem !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px;
+    }
+
+    .navbar-brand {
+        gap: 0.5rem !important;
+        flex-shrink: 1;
+    }
+
+    .btn-cancel {
+        font-size: 0.8rem;
+        padding: 8px 16px;
+        white-space: nowrap;
+    }
+}
+
 /* Style the dropdown menu */
 .dropdown-menu {
     border-radius: 20px;

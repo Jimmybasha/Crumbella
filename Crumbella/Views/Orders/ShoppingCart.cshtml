@@ -33,9 +33,9 @@
                             <button type="button" class="btn btn-sm btn-outline-danger decrease-btn" data-id="@item.Cookie.Id">−</button>
                             <span class="quantity-value mx-2">@item.Amount</span>
                             <button type="button" class="btn btn-sm btn-outline-success increase-btn" data-id="@item.Cookie.Id">+</button>
-                        </span>
-                        🍪
+                        </span> 🍪
                     </p>
+
                     <p>Price: @item.Cookie.Price.ToString("0.00") EGP</p>
                     <!-- ❌ Remove Item Button -->
                     <button type="button" class="btn btn-cancel btn-sm mt-2 remove-btn" data-id="@item.Cookie.Id" title="Remove item completely">
@@ -52,7 +52,7 @@
             <a asp-controller="Orders" asp-action="Checkout" class="btn btn-buy btn-lg">
                 Proceed to Checkout
             </a>
-            <a asp-controller="Cookies" asp-action="Index" class="btn btn-cancel btn-lg">
+            <a asp-controller="Cookies" asp-action="Index" class="btn btn-cart btn-cancel btn-lg">
                 Cancel and Continue Browsing 🍪
             </a>
         </div>

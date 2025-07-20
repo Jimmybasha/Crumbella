@@ -36,6 +36,9 @@ namespace Crumbella.Data.Services
             string userPhone,
             string userAddress)
         {
+            TimeZoneInfo egyptZone = TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time");
+            DateTime egyptTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, egyptZone);
+
             var order = new Order()
             {
                 UserId = userId,
@@ -43,7 +46,7 @@ namespace Crumbella.Data.Services
                 UserName = userName,
                 PhoneNumber = userPhone,
                 Address = userAddress,
-                OrderDate = DateTime.Now,
+                OrderDate = egyptTime,
                 OrderItems = shoppingCartItems.Select(item => new OrderItem()
                 {
                     CookieId = item.Cookie.Id,

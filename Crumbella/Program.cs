@@ -42,7 +42,7 @@ namespace Crumbella
 
     Console.WriteLine("==================================");
 }
-        public static async Task Main(string[] args)
+        public static void Main(string[] args)
         {
 
 
@@ -86,7 +86,7 @@ namespace Crumbella
             app.UseAuthorization();
             app.UseRouting();
 
-            await TestSQlTcpConnection().Wait(); // Wait for the async method to complete before proceeding
+            await TestSqlTcpConnection() ; // Wait for the async method to complete before proceeding
 
             // Seed Database
             AppDbInitializer.Seed(app);

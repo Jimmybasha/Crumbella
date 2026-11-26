@@ -7,9 +7,43 @@ namespace Crumbella
 {
     public class Program
     {
-        public static void Main(string[] args)
-        {
+        private static async Task TestSqlTcpConnection()
+{
+    const string host = "db82908.public.databaseasp.net";
+    const int port = 1433;
 
+    Console.WriteLine("========== SQL TCP TEST ==========");
+
+    try
+    {
+        using var client = new TcpClient();
+
+        var connectTask = client.ConnectAsync(host, port);
+        var timeoutTask = Task.Delay(TimeSpan.FromSeconds(8));
+
+        var completedTask = await Task.WhenAny(connectTask, timeoutTask);
+
+        if (completedTask != connectTask)
+        {
+            Console.WriteLine("SQL TCP TEST: TIMEOUT after 8 seconds");
+            return;
+        }
+
+        await connectTask;
+
+        Console.WriteLine("SQL TCP TEST: SUCCESS");
+        Console.WriteLine($"Connected to: {client.Client.RemoteEndPoint}");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"SQL TCP TEST: FAILED");
+        Console.WriteLine($"{ex.GetType().Name}: {ex.Message}");
+    }
+
+    Console.WriteLine("==================================");
+}
+        public static async Task Main(string[] args)
+        {
 
 
             var builder = WebApplication.CreateBuilder(args);
@@ -51,6 +85,8 @@ namespace Crumbella
             app.UseAuthentication();
             app.UseAuthorization();
             app.UseRouting();
+
+            await TestSQlTcpConnection().Wait(); // Wait for the async method to complete before proceeding
 
             // Seed Database
             AppDbInitializer.Seed(app);

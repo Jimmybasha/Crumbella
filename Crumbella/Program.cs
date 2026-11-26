@@ -23,6 +23,20 @@ namespace Crumbella
                     builder.Configuration.GetConnectionString("DefaultConnectionString")
                     )
                 );
+
+Console.WriteLine("========== DATABASE DIAGNOSTICS ==========");
+Console.WriteLine($"Connection string exists: {!string.IsNullOrWhiteSpace(connectionString)}");
+
+if (!string.IsNullOrWhiteSpace(connectionString))
+{
+    var parsed = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString);
+
+    Console.WriteLine($"SQL Server: {parsed.DataSource}");
+    Console.WriteLine($"Database: {parsed.InitialCatalog}");
+    Console.WriteLine($"Username: {parsed.UserID}");
+    Console.WriteLine($"Encrypt: {parsed.Encrypt}");
+}
+Console.WriteLine("===========================================");
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddSession(); // Add this BEFORE builder.Build()

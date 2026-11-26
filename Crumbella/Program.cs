@@ -2,12 +2,14 @@ using Crumbella.Data.Seeding;
 using Crumbella.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
+using System.Net.Sockets;
 namespace Crumbella
 {
     public class Program
     {
-        public static async Task Main(string[] args)
+        public static void Main(string[] args)
         {
+
 
 
             var builder = WebApplication.CreateBuilder(args);

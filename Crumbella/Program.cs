@@ -41,16 +41,18 @@ namespace Crumbella
             app.UseStaticFiles();
 
 
+
             app.UseSession(); // Add this BEFORE app.UseRouting(), etc.
+            app.UseRouting();
             app.UseAuthentication();
             app.UseAuthorization();
-            app.UseRouting();
 
-            app.UseAuthorization();
             
             //Seed Database
-            AppDbInitializer.Seed(app);
-            AppDbInitializer.SeedUsersAndRolesAsync(app).Wait();
+           await AppDbInitializer.InitializeAsync(
+                app.Services,
+                app.Configuration
+            );
 
             app.MapControllerRoute(
                 name: "default",

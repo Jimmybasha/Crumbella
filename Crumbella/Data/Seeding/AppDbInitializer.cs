@@ -1,108 +1,101 @@
-﻿using Crumbella.Data.Static;
+﻿
+using Crumbella.Data;
 using Crumbella.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Crumbella.Data.Seeding
 {
-    public class AppDbInitializer
+    public static class AppDbInitializer
     {
-
-        public static void Seed(IApplicationBuilder applicationBuilder)
+        public static async Task InitializeAsync(
+            IServiceProvider services,
+            IConfiguration configuration)
         {
-           
-            using (var serviceScope = applicationBuilder.ApplicationServices
-                .GetRequiredService<IServiceScopeFactory>().CreateScope())
+            using var scope = services.CreateScope();
+
+            var context = scope.ServiceProvider
+                .GetRequiredService<AppDbContext>();
+
+            // Apply existing EF Core migrations.
+            await context.Database.MigrateAsync();
+
+            // Seed cookies only if the table is empty.
+            if (!await context.Cookies.AnyAsync())
             {
-                var context = serviceScope.ServiceProvider.GetService<AppDbContext>();
-                if (context == null) return;
-                // Check if the database exists and create it if it doesn't
-                context.Database.EnsureCreated();
-                // Seed data if necessary
-                if (!context.Cookies.Any())
+                context.Cookies.AddRange(
+                    new Cookie
+                    {
+                        Name = "The Og"
+                    },
+                    new Cookie
+                    {
+                        Name = "Naughtella"
+                    },
+                    new Cookie
+                    {
+                        Name = "Kinderella"
+                    }
+                );
+
+                await context.SaveChangesAsync();
+            }
+
+            var roleManager = scope.ServiceProvider
+                .GetRequiredService<RoleManager<IdentityRole>>();
+
+            var userManager = scope.ServiceProvider
+                .GetRequiredService<UserManager<ApplicationUser>>();
+
+            // Create roles if they don't exist.
+            string[] roles = { "Admin", "User" };
+
+            foreach (var role in roles)
+            {
+                if (!await roleManager.RoleExistsAsync(role))
                 {
-                    context.Cookies.AddRange(
-                            new Cookie
-                            {
-                                Name = "The Og",
-                                Price = 60,
-                                Quantity = 100,
-                                Description = "The original classic — soft, chewy, and loaded with gooey chocolate chips. The OG is where cookie dreams begin.",
-                                ImageURL = "/images/cookie-pic.jpg"
-                            },
-                        new Cookie
-                        {
-                            Name = "Naughtella",
-                            Price = 90,
-                            Quantity = 80,
-                            Description = "Indulgence redefined. Stuffed with creamy Nutella and topped with a touch of sea salt — dangerously delicious.",
-                            ImageURL = "/images/cookie-pic.jpg"
-                        },
-                        new Cookie
-                        {
-                            Name = "Kinderella",
-                            Price = 80,
-                            Quantity = 50,
-                            Description = "A fairytale treat made with rich hazelnut cream and a crisp outer shell — one bite and you’re hooked forever.",
-                            ImageURL = "/images/cookie-pic.jpg"
-                        }
-                    );
-                    context.SaveChanges();
+                    await roleManager.CreateAsync(new IdentityRole(role));
                 }
             }
 
-        }
-        public static async Task SeedUsersAndRolesAsync(IApplicationBuilder applicationBuilder)
-        {
-            using (var serviceScope = applicationBuilder.ApplicationServices.CreateScope())
+            // Create admin from environment variables.
+            var adminEmail = configuration["CRUMBELLA_ADMIN_EMAIL"];
+            var adminUsername = configuration["CRUMBELLA_ADMIN_USERNAME"];
+            var adminPassword = configuration["CRUMBELLA_ADMIN_PASSWORD"];
+
+            if (string.IsNullOrWhiteSpace(adminEmail) ||
+                string.IsNullOrWhiteSpace(adminUsername) ||
+                string.IsNullOrWhiteSpace(adminPassword))
             {
+                throw new InvalidOperationException(
+                    "Admin environment variables are missing.");
+            }
 
-                //Roles
-                var roleManager = serviceScope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            var admin = await userManager.FindByEmailAsync(adminEmail);
 
-                if (!await roleManager.RoleExistsAsync(UserRoles.Admin))
-                    await roleManager.CreateAsync(new IdentityRole(UserRoles.Admin));
-                if (!await roleManager.RoleExistsAsync(UserRoles.User))
-                    await roleManager.CreateAsync(new IdentityRole(UserRoles.User));
-
-                //Users
-                var userManager = serviceScope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-                string adminUserEmail = "janna-admin@crumbella-eg.com";
-
-                var adminUser = await userManager.FindByEmailAsync(adminUserEmail);
-                if (adminUser == null)
+            if (admin == null)
+            {
+                admin = new ApplicationUser
                 {
-                    var newAdminUser = new ApplicationUser()
-                    {
-                        FullName = "Admin User",
-                        UserName = "admin-user",
-                        Email = adminUserEmail,
-                        EmailConfirmed = true,
-                        Address = "Admin Headquarters" // Add this line
+                    UserName = adminUsername,
+                    Email = adminEmail,
+                    FullName = "Admin User",
+                    EmailConfirmed = true
+                };
 
-                    };
-                    await userManager.CreateAsync(newAdminUser, "Jimmybasha2003$");
-                    await userManager.AddToRoleAsync(newAdminUser, UserRoles.Admin);
-                }
+                var result = await userManager.CreateAsync(admin, adminPassword);
 
-
-                string appUserEmail = "user@crumbella-eg.com";
-
-                var appUser = await userManager.FindByEmailAsync(appUserEmail);
-                if (appUser == null)
+                if (!result.Succeeded)
                 {
-                    var newAppUser = new ApplicationUser()
-                    {
-                        FullName = "Application User",
-                        UserName = "app-user",
-                        Email = appUserEmail,
-                        EmailConfirmed = true,
-                        Address = "Customer City" // Add this line
-
-                    };
-                    await userManager.CreateAsync(newAppUser, "Crumbs@1234");
-                    await userManager.AddToRoleAsync(newAppUser, UserRoles.User);
+                    throw new InvalidOperationException(
+                        string.Join("; ", result.Errors.Select(e => e.Description)));
                 }
             }
+
+            if (!await userManager.IsInRoleAsync(admin, "Admin"))
+            {
+                await userManager.AddToRoleAsync(admin, "Admin");
+            }
         }
-    } 
+    }
 }

@@ -42,7 +42,7 @@ namespace Crumbella
 
 
 
-            aapp.UseHttpsRedirection();
+            app.UseHttpsRedirection();
             app.UseStaticFiles();
 
             app.UseSession();

@@ -7,47 +7,12 @@ namespace Crumbella
 {
     public class Program
     {
-        private static async Task TestSqlTcpConnection()
-{
-    const string host = "db82908.public.databaseasp.net";
-    const int port = 1433;
 
-    Console.WriteLine("========== SQL TCP TEST ==========");
-
-    try
-    {
-        using var client = new TcpClient();
-
-        var connectTask = client.ConnectAsync(host, port);
-        var timeoutTask = Task.Delay(TimeSpan.FromSeconds(8));
-
-        var completedTask = await Task.WhenAny(connectTask, timeoutTask);
-
-        if (completedTask != connectTask)
-        {
-            Console.WriteLine("SQL TCP TEST: TIMEOUT after 8 seconds");
-            return;
-        }
-
-        await connectTask;
-
-        Console.WriteLine("SQL TCP TEST: SUCCESS");
-        Console.WriteLine($"Connected to: {client.Client.RemoteEndPoint}");
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"SQL TCP TEST: FAILED");
-        Console.WriteLine($"{ex.GetType().Name}: {ex.Message}");
-    }
-
-    Console.WriteLine("==================================");
-}
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
 
 
             var builder = WebApplication.CreateBuilder(args);
-
 
             //Register The Dependy Injection using the Services Class
             builder.Services.RegisterProjectServices();
@@ -98,5 +63,42 @@ namespace Crumbella
 
             app.Run();
         }
+
+      private static async Task TestSqlTcpConnection()
+    {
+    const string host = "db82908.public.databaseasp.net";
+    const int port = 1433;
+    Console.WriteLine("========== SQL TCP TEST ==========");
+    try
+    {
+        using var client = new TcpClient();
+
+        var connectTask = client.ConnectAsync(host, port);
+        var timeoutTask = Task.Delay(TimeSpan.FromSeconds(8));
+
+        var completedTask = await Task.WhenAny(connectTask, timeoutTask);
+
+        if (completedTask != connectTask)
+        {
+            Console.WriteLine("SQL TCP TEST: TIMEOUT after 8 seconds");
+            return;
+        }
+
+        await connectTask;
+
+        Console.WriteLine("SQL TCP TEST: SUCCESS");
+        Console.WriteLine($"Connected to: {client.Client.RemoteEndPoint}");
     }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"SQL TCP TEST: FAILED");
+        Console.WriteLine($"{ex.GetType().Name}: {ex.Message}");
+    }
+
+    Console.WriteLine("==================================");
+}
+    }
+
+
+
 }

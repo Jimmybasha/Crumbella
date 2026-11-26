@@ -1,12 +1,12 @@
 using Crumbella.Data.Seeding;
 using Crumbella.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
-
+using System.Threading.Tasks;
 namespace Crumbella
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
 
 
@@ -23,20 +23,6 @@ namespace Crumbella
                     builder.Configuration.GetConnectionString("DefaultConnectionString")
                     )
                 );
-
-Console.WriteLine("========== DATABASE DIAGNOSTICS ==========");
-Console.WriteLine($"Connection string exists: {!string.IsNullOrWhiteSpace(connectionString)}");
-
-if (!string.IsNullOrWhiteSpace(connectionString))
-{
-    var parsed = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString);
-
-    Console.WriteLine($"SQL Server: {parsed.DataSource}");
-    Console.WriteLine($"Database: {parsed.InitialCatalog}");
-    Console.WriteLine($"Username: {parsed.UserID}");
-    Console.WriteLine($"Encrypt: {parsed.Encrypt}");
-}
-Console.WriteLine("===========================================");
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddSession(); // Add this BEFORE builder.Build()
@@ -55,14 +41,16 @@ Console.WriteLine("===========================================");
             app.UseStaticFiles();
 
 
-            app.UseSession(); // Add this BEFORE app.UseRouting(), etc.
+
+            aapp.UseHttpsRedirection();
+            app.UseStaticFiles();
+
+            app.UseSession();
             app.UseAuthentication();
             app.UseAuthorization();
             app.UseRouting();
 
-            app.UseAuthorization();
-            
-            //Seed Database
+            // Seed Database
             AppDbInitializer.Seed(app);
             AppDbInitializer.SeedUsersAndRolesAsync(app).Wait();
 

@@ -1,12 +1,12 @@
 using Crumbella.Data.Seeding;
 using Crumbella.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
-
+using System.Threading.Tasks;
 namespace Crumbella
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
 
 

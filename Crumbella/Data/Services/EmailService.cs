@@ -81,7 +81,7 @@ public class EmailService : IEmailService
 
             Console.WriteLine($"Sending order confirmation to {order.Email}");
 
-            await smtpClient.SendMailAsync(message, timeout.Token);
+            await smtpClient.SendMailAsync(message,timeout.Token);
 
             Console.WriteLine("EMAIL SUCCESS: Confirmation sent.");
         }

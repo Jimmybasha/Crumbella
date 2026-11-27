@@ -204,9 +204,15 @@ namespace Crumbella.Controllers
         model.UserPhone,
         model.Address
     );
-            await shoppingCart.ClearShoppingCartAsync();
+           Console.WriteLine("CHECKOUT: Starting cart clear");
 
-            return View("OrderCompleted");
+await shoppingCart.ClearShoppingCartAsync();
+
+Console.WriteLine("CHECKOUT: Cart cleared");
+
+Console.WriteLine("CHECKOUT: Returning OrderCompleted");
+
+return View("OrderCompleted");
         }
 
 

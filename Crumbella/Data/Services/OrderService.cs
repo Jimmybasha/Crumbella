@@ -28,60 +28,72 @@ namespace Crumbella.Data.Services
             return orders;
         }
 
-        public async Task StoreOrderAsync(
-            List<ShoppingCartItem> shoppingCartItems,
-            string userId,
-            string userEmail,
-            string userName,
-            string userPhone,
-            string userAddress)
+       
+public async Task StoreOrderAsync(
+    List<ShoppingCartItem> shoppingCartItems,
+    string userId,
+    string userEmail,
+    string userName,
+    string userPhone,
+    string userAddress)
+{
+    Console.WriteLine("CHECKOUT: Starting order save");
+
+    TimeZoneInfo egyptZone =
+        TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time");
+
+    DateTime egyptTime =
+        TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, egyptZone);
+
+    var order = new Order()
+    {
+        UserId = userId,
+        Email = userEmail,
+        UserName = userName,
+        PhoneNumber = userPhone,
+        Address = userAddress,
+        OrderDate = egyptTime,
+        OrderItems = shoppingCartItems.Select(item => new OrderItem()
         {
-            TimeZoneInfo egyptZone = TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time");
-            DateTime egyptTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, egyptZone);
+            CookieId = item.Cookie.Id,
+            Amount = item.Amount,
+            Price = item.Cookie.Price
+        }).ToList()
+    };
 
-            var order = new Order()
-            {
-                UserId = userId,
-                Email = userEmail,
-                UserName = userName,
-                PhoneNumber = userPhone,
-                Address = userAddress,
-                OrderDate = egyptTime,
-                OrderItems = shoppingCartItems.Select(item => new OrderItem()
-                {
-                    CookieId = item.Cookie.Id,
-                    Amount = item.Amount,
-                    Price = item.Cookie.Price
+    await context.Orders.AddAsync(order);
 
-                }).ToList()
-            };
+    foreach (var item in shoppingCartItems)
+    {
+        var cookie = await context.Cookies.FindAsync(item.Cookie.Id);
 
-            await context.Orders.AddAsync(order);
+        if (cookie != null)
+        {
+            cookie.Quantity -= item.Amount;
 
-            // ⬇️ Reduce quantity from inventory
-            foreach (var item in shoppingCartItems)
-            {
-                var cookie = await context.Cookies.FindAsync(item.Cookie.Id);
-                if (cookie != null)
-                {
-                    cookie.Quantity -= item.Amount;
-
-                    // Optional: prevent negative quantity
-                    if (cookie.Quantity < 0)
-                        cookie.Quantity = 0;
-                }
-            }
-            await context.SaveChangesAsync();
-
-            // Load related data before sending email
-            await context.Entry(order)
-                .Collection(o => o.OrderItems)
-                .Query()
-                .Include(oi => oi.Cookie)
-                .LoadAsync();
-
-            await emailService.SendOrderConfirmationEmailAsync(order);
-
+            if (cookie.Quantity < 0)
+                cookie.Quantity = 0;
         }
+    }
+
+    await context.SaveChangesAsync();
+
+    Console.WriteLine("CHECKOUT: Order saved successfully");
+
+    await context.Entry(order)
+        .Collection(o => o.OrderItems)
+        .Query()
+        .Include(oi => oi.Cookie)
+        .LoadAsync();
+
+    Console.WriteLine("CHECKOUT: Order items loaded");
+
+    Console.WriteLine("CHECKOUT: Starting Gmail");
+
+    await emailService.SendOrderConfirmationEmailAsync(order);
+
+    Console.WriteLine("CHECKOUT: Gmail method returned");
+}
+
     }
 }

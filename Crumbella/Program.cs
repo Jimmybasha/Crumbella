@@ -1,4 +1,4 @@
-
+﻿
 using Crumbella.Data.Seeding;
 using Crumbella.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +17,7 @@ namespace Crumbella
             // DbContext Configuration
             builder.Services.AddDbContext<Data.AppDbContext>(
                 options =>
-                    options.UseSqlServer(
+                    options.UseNpgsql(
                         builder.Configuration.GetConnectionString("DefaultConnectionString")
                     )
             );

@@ -26,6 +26,9 @@ namespace Crumbella.Controllers
             return View(data);
         }
 
+        // GET: Cookies/Privacy
+        public IActionResult Privacy() => View();
+
         // GET: Cookies/CreateCookie
         [Authorize(Roles = "Admin")]
         public IActionResult CreateCookie() => View();

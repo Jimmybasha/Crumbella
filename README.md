@@ -25,8 +25,11 @@ Nothing secret is stored in this repository. These values are read from configur
 | `ConnectionStrings:DefaultConnectionString` | `ConnectionStrings__DefaultConnectionString` | PostgreSQL connection string |
 | `Seed:AdminPassword` | `Seed__AdminPassword` | Password for the seeded `admin-user` account. Without it that account is not created. |
 | `Seed:UserPassword` | `Seed__UserPassword` | Password for the seeded `app-user` account. Without it that account is not created. |
-| `Gmail:Email` | `Gmail__Email` | Gmail address used to send order confirmations |
-| `Gmail:AppPassword` | `Gmail__AppPassword` | Gmail app password for that address |
+| `Brevo:ApiKey` | `Brevo__ApiKey` | Brevo API key used to send order confirmations over HTTPS |
+| `Brevo:SenderEmail` | `Brevo__SenderEmail` | Verified sender address, for example `crumbella.eg@gmail.com` |
+| `Brevo:SenderName` | `Brevo__SenderName` | Name the confirmation email comes from, `Crumbella` by default |
+
+Order confirmations are sent through Brevo's transactional email API over HTTPS. SMTP is not used: the free hosting plan blocks the SMTP ports, so an SMTP send never leaves the server.
 
 ## Deploying
 

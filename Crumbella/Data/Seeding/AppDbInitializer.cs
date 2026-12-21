@@ -1,4 +1,4 @@
-﻿using Crumbella.Data.Static;
+using Crumbella.Data.Static;
 using Crumbella.Models;
 using Microsoft.AspNetCore.Identity;
 
@@ -51,13 +51,15 @@ namespace Crumbella.Data.Seeding
             }
 
         }
+
         public static async Task SeedUsersAndRolesAsync(IApplicationBuilder applicationBuilder)
         {
             using (var serviceScope = applicationBuilder.ApplicationServices.CreateScope())
             {
+                var services = serviceScope.ServiceProvider;
 
                 //Roles
-                var roleManager = serviceScope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
                 if (!await roleManager.RoleExistsAsync(UserRoles.Admin))
                     await roleManager.CreateAsync(new IdentityRole(UserRoles.Admin));
@@ -65,44 +67,83 @@ namespace Crumbella.Data.Seeding
                     await roleManager.CreateAsync(new IdentityRole(UserRoles.User));
 
                 //Users
-                var userManager = serviceScope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-                string adminUserEmail = "janna-admin@crumbella-eg.com";
+                //The passwords are never stored in the source. They are read from
+                //configuration, which on the host means the environment variables
+                //Seed__AdminPassword and Seed__UserPassword. When a password is not
+                //configured the account is simply not created, so a clone without
+                //secrets still runs.
+                await SeedUserAsync(
+                    services,
+                    email: "janna-admin@crumbella-eg.com",
+                    passwordSetting: "Seed:AdminPassword",
+                    fullName: "Admin User",
+                    userName: "admin-user",
+                    address: "Admin Headquarters",
+                    role: UserRoles.Admin
+                );
 
-                var adminUser = await userManager.FindByEmailAsync(adminUserEmail);
-                if (adminUser == null)
-                {
-                    var newAdminUser = new ApplicationUser()
-                    {
-                        FullName = "Admin User",
-                        UserName = "admin-user",
-                        Email = adminUserEmail,
-                        EmailConfirmed = true,
-                        Address = "Admin Headquarters" // Add this line
-
-                    };
-                    await userManager.CreateAsync(newAdminUser, "Jimmybasha2003$");
-                    await userManager.AddToRoleAsync(newAdminUser, UserRoles.Admin);
-                }
-
-
-                string appUserEmail = "user@crumbella-eg.com";
-
-                var appUser = await userManager.FindByEmailAsync(appUserEmail);
-                if (appUser == null)
-                {
-                    var newAppUser = new ApplicationUser()
-                    {
-                        FullName = "Application User",
-                        UserName = "app-user",
-                        Email = appUserEmail,
-                        EmailConfirmed = true,
-                        Address = "Customer City" // Add this line
-
-                    };
-                    await userManager.CreateAsync(newAppUser, "Crumbs@1234");
-                    await userManager.AddToRoleAsync(newAppUser, UserRoles.User);
-                }
+                await SeedUserAsync(
+                    services,
+                    email: "user@crumbella-eg.com",
+                    passwordSetting: "Seed:UserPassword",
+                    fullName: "Application User",
+                    userName: "app-user",
+                    address: "Customer City",
+                    role: UserRoles.User
+                );
             }
+        }
+
+        private static async Task SeedUserAsync(
+            IServiceProvider services,
+            string email,
+            string passwordSetting,
+            string fullName,
+            string userName,
+            string address,
+            string role
+        )
+        {
+            var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
+            var configuration = services.GetRequiredService<IConfiguration>();
+            var logger = services.GetRequiredService<ILogger<AppDbInitializer>>();
+
+            var existingUser = await userManager.FindByEmailAsync(email);
+            if (existingUser != null)
+                return;
+
+            var password = configuration[passwordSetting];
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                logger.LogWarning(
+                    "Seed user {Email} was not created because {Setting} is not configured.",
+                    email,
+                    passwordSetting
+                );
+                return;
+            }
+
+            var newUser = new ApplicationUser()
+            {
+                FullName = fullName,
+                UserName = userName,
+                Email = email,
+                EmailConfirmed = true,
+                Address = address
+            };
+
+            var result = await userManager.CreateAsync(newUser, password);
+            if (!result.Succeeded)
+            {
+                logger.LogError(
+                    "Seed user {Email} could not be created: {Errors}",
+                    email,
+                    string.Join("; ", result.Errors.Select(error => error.Description))
+                );
+                return;
+            }
+
+            await userManager.AddToRoleAsync(newUser, role);
         }
     } 
 }

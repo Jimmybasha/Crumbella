@@ -25,12 +25,13 @@ Nothing secret is stored in this repository. These values are read from configur
 | `ConnectionStrings:DefaultConnectionString` | `ConnectionStrings__DefaultConnectionString` | PostgreSQL connection string |
 | `Seed:AdminPassword` | `Seed__AdminPassword` | Password for the seeded `admin-user` account. Without it that account is not created. |
 | `Seed:UserPassword` | `Seed__UserPassword` | Password for the seeded `app-user` account. Without it that account is not created. |
-| `Mailjet:ApiKey` | `Mailjet__ApiKey` | Mailjet API key used to send order confirmations over HTTPS |
-| `Mailjet:SecretKey` | `Mailjet__SecretKey` | Mailjet secret key that goes with the API key |
-| `Mailjet:SenderEmail` | `Mailjet__SenderEmail` | Sender address, for example `crumbella.eg@gmail.com` |
-| `Mailjet:SenderName` | `Mailjet__SenderName` | Name the confirmation email comes from, `Crumbella` by default |
+| `Gmail:ClientId` | `Gmail__ClientId` | OAuth client ID for the Gmail API |
+| `Gmail:ClientSecret` | `Gmail__ClientSecret` | OAuth client secret that goes with the client ID |
+| `Gmail:RefreshToken` | `Gmail__RefreshToken` | Refresh token for the shop's Gmail account, granted the `gmail.send` scope |
+| `Gmail:SenderEmail` | `Gmail__SenderEmail` | Address the confirmation comes from, for example `crumbella.eg@gmail.com` |
+| `Gmail:SenderName` | `Gmail__SenderName` | Name the confirmation email comes from, `Crumbella` by default |
 
-Order confirmations are sent through Mailjet's transactional email API over HTTPS. SMTP is not used: the free hosting plan blocks the SMTP ports, so an SMTP send never leaves the server.
+Order confirmations are sent with the Gmail API over HTTPS: the app exchanges the refresh token for an access token and posts a MIME message to `gmail.googleapis.com`. Google's servers deliver it, so the message carries Google's own SPF and DKIM and reaches the inbox. SMTP is not used: the free hosting plan blocks the SMTP ports, so an SMTP send never leaves the server.
 
 ## Deploying
 

@@ -25,3 +25,20 @@
         text-decoration: underline;
         color: #b89b7b;
     }
+
+/* Field labels above the inputs. Kept explicit so a label is always visible,
+   even if the web font fails to load. */
+.login-form .form-label,
+.register-form .form-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #4a3b2c;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+}
+
+.login-form .input-cookie::placeholder,
+.register-form .input-cookie::placeholder {
+    color: #b3a394;
+    opacity: 1;
+}

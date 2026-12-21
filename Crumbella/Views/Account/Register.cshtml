@@ -5,7 +5,7 @@
 }
 
 <head>
-    <link rel="stylesheet" href="~/css/login.css" />
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
     <style>
         body {
             background-color: #fffaf3;
@@ -60,7 +60,7 @@
             </div>
         }
 
-        <form asp-action="Register" method="post">
+        <form asp-action="Register" method="post" class="register-form">
             @Html.AntiForgeryToken()
             @if (TempData["Error"] != null)
             {
@@ -72,42 +72,42 @@
             <!-- Full Name -->
             <div class="mb-3">
                 <label asp-for="FullName" class="form-label fw-bold text-cookie"></label>
-                <input asp-for="FullName" class="form-control input-cookie" />
+                <input asp-for="FullName" class="form-control input-cookie" placeholder="Full Name" autocomplete="name" />
                 <span asp-validation-for="FullName" class="text-danger small"></span>
             </div>
 
             <!-- Email -->
             <div class="mb-3">
                 <label asp-for="EmailAddress" class="form-label fw-bold text-cookie"></label>
-                <input asp-for="EmailAddress" class="form-control input-cookie" />
+                <input asp-for="EmailAddress" class="form-control input-cookie" placeholder="Email Address" autocomplete="email" />
                 <span asp-validation-for="EmailAddress" class="text-danger small"></span>
             </div>
 
             <!-- Password -->
             <div class="mb-3">
                 <label asp-for="Password" class="form-label fw-bold text-cookie"></label>
-                <input asp-for="Password" class="form-control input-cookie" />
+                <input asp-for="Password" class="form-control input-cookie" placeholder="Password" autocomplete="new-password" />
                 <span asp-validation-for="Password" class="text-danger small"></span>
             </div>
 
             <!-- Confirm Password -->
             <div class="mb-3">
                 <label asp-for="ConfirmPassword" class="form-label fw-bold text-cookie"></label>
-                <input asp-for="ConfirmPassword" class="form-control input-cookie" />
+                <input asp-for="ConfirmPassword" class="form-control input-cookie" placeholder="Confirm Password" autocomplete="new-password" />
                 <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
             </div>
 
             <!-- Phone Number -->
             <div class="mb-3">
                 <label asp-for="PhoneNumber" class="form-label fw-bold text-cookie"></label>
-                <input asp-for="PhoneNumber" class="form-control input-cookie" />
+                <input asp-for="PhoneNumber" class="form-control input-cookie" placeholder="Phone Number" autocomplete="tel" />
                 <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
             </div>
 
             <!-- Address -->
             <div class="mb-4">
                 <label asp-for="Address" class="form-label fw-bold text-cookie"></label>
-                <textarea asp-for="Address" rows="3" class="form-control input-cookie"></textarea>
+                <textarea asp-for="Address" rows="3" class="form-control input-cookie" placeholder="Delivery address"></textarea>
                 <span asp-validation-for="Address" class="text-danger small"></span>
             </div>
 

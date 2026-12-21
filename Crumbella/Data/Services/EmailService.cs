@@ -56,7 +56,7 @@ public class EmailService : IEmailService
                 <p><strong>Delivering To:</strong></p>
                 <p>{WebUtility.HtmlEncode(order.Address)}</p>
                 <p>Your order is expected to arrive within 1 - 2 days.</p>
-                <p><strong>Date:</strong> {order.OrderDate:G}</p>
+                <p><strong>Date:</strong> {order.OrderDateLocal:G}</p>
                 <p><strong>Your order:</strong></p>
                 <ul>{itemsHtml}</ul>
                 <p><strong>Delivery Fee:</strong> 25 EGP</p>

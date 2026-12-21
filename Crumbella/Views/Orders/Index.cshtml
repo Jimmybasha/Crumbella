@@ -80,7 +80,7 @@
     <div id="orders-container">
         @foreach (var order in Model)
         {
-            <div class="order-card" data-order-date="@order.OrderDate.Date.ToString("yyyy-MM-dd")">
+            <div class="order-card" data-order-date="@order.OrderDateLocal.Date.ToString("yyyy-MM-dd")">
                 <div class="order-header">Order #@order.Id</div>
                 <div class="order-detail"><strong>Address:</strong> @order.Address</div>
 
@@ -91,7 +91,7 @@
                 <div class="order-detail"><strong>Phone:</strong> @order.PhoneNumber</div>
 
                 }
-                <div class="order-detail order-date"><strong>Date:</strong> @order.OrderDate.ToString("dd MMM yyyy - hh:mm tt")</div>
+                <div class="order-detail order-date"><strong>Date:</strong> @order.OrderDateLocal.ToString("dd MMM yyyy - hh:mm tt")</div>
 
                 <div class="mt-3">
                     <strong style="color: #DC143C;">Order Items:</strong>

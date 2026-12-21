@@ -39,12 +39,6 @@ public async Task StoreOrderAsync(
 {
     Console.WriteLine("CHECKOUT: Starting order save");
 
-    TimeZoneInfo egyptZone =
-        TimeZoneInfo.FindSystemTimeZoneById("Egypt Standard Time");
-
-    DateTime egyptTime =
-        TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, egyptZone);
-
     var order = new Order()
     {
         UserId = userId,
@@ -52,7 +46,7 @@ public async Task StoreOrderAsync(
         UserName = userName,
         PhoneNumber = userPhone,
         Address = userAddress,
-        OrderDate = egyptTime,
+        OrderDate = DateTime.UtcNow,
         OrderItems = shoppingCartItems.Select(item => new OrderItem()
         {
             CookieId = item.Cookie.Id,
